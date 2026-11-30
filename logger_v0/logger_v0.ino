@@ -17,6 +17,8 @@ float hopThreshold = 1.75;
 bool duringHop;
 int hopCount;
 
+float hopPeak;
+
 void setup() {
   Serial.begin(115200);
   Wire.begin();
@@ -101,8 +103,17 @@ void loop() {
     magnitude = sqrt(ax * ax + ay * ay + az * az);
 
 
-    if (magnitude < hopThreshold) {
-      duringHop = false;
+    if (duringHop == true) {
+      if (magnitude < hopThreshold) {
+        duringHop = false;
+        Serial.println(hopPeak);
+        hopPeak = 0;
+      }
+    }
+    if (magnitude >= hopThreshold) {
+      if (magnitude > hopPeak) {
+        hopPeak =  magnitude;
+      }
     }
     if (magnitude >= hopThreshold && duringHop == false) {
       hopCount += 1;
@@ -122,12 +133,12 @@ void loop() {
     
     Serial.print("Magnitude: "); */
 
-    if (millis() - lastHopSample >= 100){
+    if (millis() - lastHopSample >= 200) {
       Serial.println(magnitude, 4);
       Serial.println(hopCount);
       lastHopSample = millis();
     }
-    
+
 
     /*    hz = data_count/(millis()/1000.0);
 

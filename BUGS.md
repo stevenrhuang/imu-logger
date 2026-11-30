@@ -12,3 +12,9 @@
    - The result was never stored in a 16-bit signed variable. Negatives were only right because `int` is 16 bits on the Uno. On a 32-bit board they would have come out wrong.
 
 Fix: read the six bytes into six `uint8_t` variables on separate lines, then joined each pair into an `int16_t` before dividing by 4096.
+
+## 2026-11-30
+
+1. `int hopThreshold = 1.75` stored 1. The count rose with the board at rest. Changed the type to `float`.
+2. `duringHop == true` compared instead of assigning. Every sample above the threshold was counted. Changed to `=`.
+3. The first sample of a hop was never stored as the peak. One-sample hops printed 0.00. The peak is now stored on any sample above the threshold.

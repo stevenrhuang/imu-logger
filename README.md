@@ -4,7 +4,7 @@ Reads an MPU-6050 accelerometer over I²C on an Arduino Uno, straight from the r
 
 Arduino Uno · MPU-6050 · I²C
 
-**Status:** in development, November 2026. Reading the sensor and timed sampling work. Step detection is not built yet.
+**Status:** in development, November 2026. Reading the sensor and timed sampling work. A first hop counter runs with the board held in hand and still overcounts. Step detection while worn is not built yet.
 
 ## What works so far
 
