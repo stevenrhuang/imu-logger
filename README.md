@@ -6,10 +6,10 @@ Arduino Uno · MPU-6050 · I²C
 
 **Status:** in development, November 2026. Reading the sensor and timed sampling work. Step detection is not built yet.
 
-## What works today
+## What works so far
 
-- Prints X, Y, Z and the magnitude in g.
-- Target sampling rate 100 Hz, measured 99.6 Hz, by counting the samples collected and dividing by the seconds the program had run.
+- Reads X, Y and Z in g and prints the magnitude.
+- Target sampling rate 100 Hz, measured 99.6 Hz.
 
 ## The signal
 
@@ -25,4 +25,4 @@ See [BUGS.md](BUGS.md).
 
 ## Planned
 
-A shin-worn impact logger with a post-run report on how the shock of each step drifts as I tire.
+A shin-worn logger that reports how step impact changes over a run.
