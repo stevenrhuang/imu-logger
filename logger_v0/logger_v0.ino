@@ -5,13 +5,17 @@ float ax, ay, az;
 uint8_t axh, axl, ayh, ayl, azh, azl;
 int16_t axRaw, ayRaw, azRaw;
 
-unsigned long lastSample;
+unsigned long lastSample, lastHopSample;
 float magnitude;
 
 uint32_t data_count = 0;
 float hz;
 
 int byte6B, byte1C, byte75;
+
+float hopThreshold = 1.75;
+bool duringHop;
+int hopCount;
 
 void setup() {
   Serial.begin(115200);
@@ -71,6 +75,7 @@ void loop() {
 
     lastSample = millis();
 
+
     // Read acceleromter data
     Wire.beginTransmission(MPU);
     Wire.write(0x3B);  // Start with register 0x3B (ACCEL_XOUT_H)
@@ -96,6 +101,15 @@ void loop() {
     magnitude = sqrt(ax * ax + ay * ay + az * az);
 
 
+    if (magnitude < hopThreshold) {
+      duringHop = false;
+    }
+    if (magnitude >= hopThreshold && duringHop == false) {
+      hopCount += 1;
+      duringHop = true;
+    }
+
+
     /*Serial.print("X: ");
     Serial.print(ax, 4);
     Serial.print(" | ");
@@ -107,7 +121,13 @@ void loop() {
     Serial.print(" | "); 
     
     Serial.print("Magnitude: "); */
-    Serial.println(magnitude, 4);
+
+    if (millis() - lastHopSample >= 100){
+      Serial.println(magnitude, 4);
+      Serial.println(hopCount);
+      lastHopSample = millis();
+    }
+    
 
     /*    hz = data_count/(millis()/1000.0);
 
