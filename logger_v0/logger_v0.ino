@@ -18,6 +18,8 @@ bool duringHop;
 int hopCount;
 
 float hopPeak;
+uint16_t hopWindow = 250;
+unsigned long lastHop;
 
 void setup() {
   Serial.begin(115200);
@@ -115,7 +117,8 @@ void loop() {
         hopPeak =  magnitude;
       }
     }
-    if (magnitude >= hopThreshold && duringHop == false) {
+    if (magnitude >= hopThreshold && duringHop == false && millis() - lastHop >= hopWindow) {
+      lastHop = millis();
       hopCount += 1;
       duringHop = true;
     }
