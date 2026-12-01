@@ -120,6 +120,8 @@ void loop() {
       }
     } else if (duringStep == true) {
       duringStep = false;
+    }
+    if (millis() - lastStep >= stepWindow && stepPeak > 0) {
       Serial.println(stepPeak);
       stepPeak = 0;
     }
