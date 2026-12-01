@@ -5,7 +5,7 @@ float ax, ay, az;
 uint8_t axh, axl, ayh, ayl, azh, azl;
 int16_t axRaw, ayRaw, azRaw;
 
-unsigned long lastSample, lastHopSample;
+unsigned long lastSample, lastStepSample;
 float magnitude;
 
 uint32_t data_count = 0;
@@ -13,13 +13,13 @@ float hz;
 
 int byte6B, byte1C, byte75;
 
-float hopThreshold = 1.75;
-bool duringHop;
-int hopCount;
+float stepThreshold = 1.75;
+bool duringStep;
+int stepCount, wrongCount;
 
-float hopPeak;
-uint16_t hopWindow = 250;
-unsigned long lastHop;
+float stepPeak;
+uint16_t stepWindow = 250;
+unsigned long lastStep;
 
 void setup() {
   Serial.begin(115200);
@@ -105,22 +105,23 @@ void loop() {
     magnitude = sqrt(ax * ax + ay * ay + az * az);
 
 
-    if (duringHop == true) {
-      if (magnitude < hopThreshold) {
-        duringHop = false;
-        Serial.println(hopPeak);
-        hopPeak = 0;
+    if (magnitude >= stepThreshold) {
+      if (duringStep == false) {
+        if (millis() - lastStep < stepWindow) {
+          wrongCount += 1;
+        } else {
+          lastStep = millis();
+          stepCount += 1;
+        }
+        duringStep = true;
       }
-    }
-    if (magnitude >= hopThreshold) {
-      if (magnitude > hopPeak) {
-        hopPeak =  magnitude;
+      if (magnitude > stepPeak) {
+        stepPeak = magnitude;
       }
-    }
-    if (magnitude >= hopThreshold && duringHop == false && millis() - lastHop >= hopWindow) {
-      lastHop = millis();
-      hopCount += 1;
-      duringHop = true;
+    } else if (duringStep == true) {
+      duringStep = false;
+      Serial.println(stepPeak);
+      stepPeak = 0;
     }
 
 
@@ -136,10 +137,11 @@ void loop() {
     
     Serial.print("Magnitude: "); */
 
-    if (millis() - lastHopSample >= 200) {
+    if (millis() - lastStepSample >= 200) {
       Serial.println(magnitude, 4);
-      Serial.println(hopCount);
-      lastHopSample = millis();
+      Serial.println(stepCount);
+      Serial.println(wrongCount);
+      lastStepSample = millis();
     }
 
 
