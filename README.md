@@ -14,6 +14,10 @@ Arduino Uno · MPU-6050 · I²C
 
 ## The signal
 
+Start of a hop set, sampled at 99.6 Hz. The push-off crosses 1.75 g without dropping below 0.4 g first, so it is not counted. The three landings after it are counted.
+
+![push-off and three landings](media/push-off-and-landings.png)
+
 Plots from August, when the loop sampled at 10 Hz.
 
 ![rest to running](media/image.png)
