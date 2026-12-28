@@ -8,3 +8,9 @@
    - The result was never stored in a 16-bit signed variable. Negatives were only right because `int` is 16 bits on the Uno. On a 32-bit board they would have come out wrong.
 
 Fix: read the six bytes into six `uint8_t` variables on separate lines, then joined each pair into an `int16_t` before dividing by 4096.
+
+## 2026-12-27
+
+The step counter counted the push-off at the start of a set as a step. Push-offs and landings both crossed 1.75 g, and the smallest landings were no higher than the push-offs, so a higher threshold would have missed real steps.
+
+Fix: a step is only counted after the reading drops to 0.4 g or lower. Retested with 5 sets of 20 hops, and all 5 counted 20.
