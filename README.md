@@ -4,12 +4,12 @@ Reads an MPU-6050 accelerometer over I²C on an Arduino Uno, straight from the r
 
 Arduino Uno · MPU-6050 · I²C
 
-**Status:** in development, November 2026. A step counter with a 250 ms window runs with the board held in hand. Putting the board down can still add a count. Step detection while worn is not built yet.
-
+**Status:** in development, December 2026. A step counter runs with the board held in hand. Putting the board down can still add a count. Step detection while worn is not built yet.
 ## What works so far
 
 - Reads X, Y and Z in g and prints the magnitude.
-- Target sampling rate 100 Hz, measured 99.6 Hz.
+- Target sampling rate 100 Hz, measured 99.6 Hz. 
+- Counts hops with the board held in hand. Counted 20 out of 20 in 5 sets.
 
 ## The signal
 
