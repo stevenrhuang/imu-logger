@@ -5,6 +5,7 @@ Reads an MPU-6050 accelerometer over I²C on an Arduino Uno, straight from the r
 Arduino Uno · MPU-6050 · I²C
 
 **Status:** in development, December 2026. A step counter runs with the board held in hand. Putting the board down can still add a count. Step detection while worn is not built yet.
+
 ## What works so far
 
 - Reads X, Y and Z in g and prints the magnitude.
@@ -25,4 +26,5 @@ See [BUGS.md](BUGS.md).
 
 ## Planned
 
-A shin-worn logger that reports how step impact changes over a run.
+- A shin-worn logger that reports how step impact changes as a runner tires.
+- Runs on a battery for a full run.
