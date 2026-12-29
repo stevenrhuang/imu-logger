@@ -15,12 +15,11 @@ float hz;
 int byte6B, byte1C, byte75;
 
 float stepThreshold = 1.75;
-float airThreshold = 0.4;
-bool duringStep, inAir;
+bool duringStep;
 int stepCount, wrongCount;
 
 float stepPeak;
-uint16_t stepWindow = 250;
+uint16_t stepWindow = 580;
 unsigned long lastStep;
 
 void setup() {
@@ -106,21 +105,15 @@ void loop() {
 
     magnitude = sqrt(ax * ax + ay * ay + az * az);
 
-
-    if (magnitude <= airThreshold) {
-      inAir = true;
-    }
-
     if (magnitude >= stepThreshold) {
       if (duringStep == false) {
-        if (inAir == true && millis() - lastStep >= stepWindow) {
+        if (millis() - lastStep >= stepWindow) {
           lastStep = millis();
           stepCount += 1;
         } else {
           wrongCount += 1;
         }
         duringStep = true;
-        inAir = false;
       }
       if (millis() - lastStep < stepWindow && magnitude > stepPeak) {
         stepPeak = magnitude;
