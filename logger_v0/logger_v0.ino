@@ -1,5 +1,6 @@
 #include <Wire.h>
 
+
 const int MPU = 0x68;  //MPU6050 I2C address
 float ax, ay, az;
 uint8_t axh, axl, ayh, ayl, azh, azl;
@@ -33,7 +34,7 @@ void setup() {
   // Configure Accelerometer Sensitivity - Full Scale Range
   Wire.beginTransmission(MPU);
   Wire.write(0x1C);  // Talk to Accelerometer Config
-  Wire.write(0x10);  // Set register bits as 00010000
+  Wire.write(0x18);  // Set register bits as 00011000
   Wire.endTransmission();
 
 
@@ -98,10 +99,10 @@ void loop() {
     ayRaw = ayh << 8 | ayl;
     azRaw = azh << 8 | azl;
 
-    //For a range of +-8g, we need to divide the raw values by 4096, per the datasheet
-    ax = axRaw / 4096.0;  // X-axis value
-    ay = ayRaw / 4096.0;  // Y-axis value
-    az = azRaw / 4096.0;  // Z-axis value
+    //For a range of +-16g, we need to divide the raw values by 2048, per the datasheet
+    ax = axRaw / 2048.0;  // X-axis value
+    ay = ayRaw / 2048.0;  // Y-axis value
+    az = azRaw / 2048.0;  // Z-axis value
 
     magnitude = sqrt(ax * ax + ay * ay + az * az);
 
@@ -129,7 +130,7 @@ void loop() {
     }
 
     if (millis() - lastStep >= stepWindow && stepPeak > 0) {
-      Serial.println(stepPeak);
+      //Serial.println(stepPeak);
       stepPeak = 0;
     }
 
@@ -145,13 +146,20 @@ void loop() {
     Serial.print(" | "); 
     
     Serial.print("Magnitude: "); */
-
-    if (millis() - lastStepSample >= 200) {
-      Serial.println(magnitude, 4);
-      Serial.println(stepCount);
-      Serial.println(wrongCount);
-      lastStepSample = millis();
-    }
+    Serial.print(millis());
+    Serial.print(",");
+    Serial.print(magnitude, 4);
+    Serial.print(",");
+    Serial.print(ax, 4);
+    Serial.print(",");
+    Serial.print(ay, 4);
+    Serial.print(",");
+    Serial.print(az, 4);
+    Serial.print(",");
+    Serial.print(stepCount);
+    Serial.print(",");
+    Serial.println(wrongCount);
+    lastStepSample = millis();
 
 
     /*    hz = data_count/(millis()/1000.0);
