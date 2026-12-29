@@ -4,19 +4,15 @@ Reads an MPU-6050 accelerometer over I²C on an Arduino Uno, straight from the r
 
 Arduino Uno · MPU-6050 · I²C
 
-**Status:** in development, December 2026. A step counter runs with the board held in hand. Putting the board down can still add a count. Step detection while worn is not built yet.
+**Status:** in development, December 2026. A step counter runs with the sensor worn on the shin, connected to a laptop by USB. Starting from standing can add a count, and soft walking steps can be missed.
 
 ## What works so far
 
 - Reads X, Y and Z in g and prints the magnitude.
 - Target sampling rate 100 Hz, measured 99.6 Hz. 
-- Counts hops with the board held in hand. Counted 20 out of 20 in 5 sets.
+- Counts one leg's steps while jogging in place, with the sensor on that shin. Counted 20 out of 20 in 3 sets, at 167 to 176 steps per minute.
 
 ## The signal
-
-Start of a hop set, sampled at 99.6 Hz. The push-off crosses 1.75 g without dropping below 0.4 g first, so it is not counted. The three landings after it are counted.
-
-![push-off and three landings](media/push-off-and-landings.png)
 
 Plots from August, when the loop sampled at 10 Hz.
 
