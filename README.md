@@ -14,6 +14,10 @@ Arduino Uno · MPU-6050 · I²C
 
 ## The signal
 
+Four steps from the second test set, sampled at 99.6 Hz. A step is counted when the reading crosses 1.75 g. The gray areas are the 580 ms after each counted step, when nothing else is counted.
+
+![four counted steps while jogging in place](media/shin-jog-landings.png)
+
 Plots from August, when the loop sampled at 10 Hz.
 
 ![rest to running](media/image.png)
