@@ -5,7 +5,9 @@ Reads an MPU-6050 accelerometer over I²C on an Arduino Uno, straight from the r
 Arduino Uno · MPU-6050 · I²C
 
 **Status:** in development, December 2026. A step counter runs with the sensor worn on the shin, connected to a laptop by USB. Starting from standing can add a count, and soft walking steps can be missed.
+
 Clip: 20 steps of one leg, jogging in place. The count is on screen before and after.
+
 https://github.com/user-attachments/assets/f238ce4b-e8ff-4f6e-9142-65b6bf63e8d1
 
 ## What works so far
@@ -17,7 +19,6 @@ https://github.com/user-attachments/assets/f238ce4b-e8ff-4f6e-9142-65b6bf63e8d1
 ## The rig
 
 The sensor is held just above the ankle with self-adhesive wrap. The Uno is strapped above it, and a USB cable runs to the laptop.
-<img width="900" height="1117" alt="rig-on-shin" src="https://github.com/user-attachments/assets/4f64ade7-c612-4e35-b0f2-6b6e889bab40" />
 
 ## The signal
 
