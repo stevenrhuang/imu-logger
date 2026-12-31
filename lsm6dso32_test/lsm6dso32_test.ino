@@ -19,6 +19,11 @@ void setup() {
   Wire.endTransmission(true);
 
   Wire.beginTransmission(SENS);
+  Wire.write(0x18);
+  Wire.write(0xE2);
+  Wire.endTransmission(true);
+
+  Wire.beginTransmission(SENS);
   Wire.write(0x0F);
   Wire.endTransmission(false);
   Wire.requestFrom(SENS, 1, true);
@@ -30,6 +35,13 @@ void setup() {
   Wire.endTransmission(false);
   Wire.requestFrom(SENS, 1, true);
 
+  Serial.println(Wire.read());
+
+  Wire.beginTransmission(SENS);
+  Wire.write(0x18);
+  Wire.endTransmission(false);
+  Wire.requestFrom(SENS, 1, true);
+  
   Serial.println(Wire.read());
 
 }
@@ -60,6 +72,12 @@ void loop() {
 
   magnitude = sqrt(ax * ax + ay * ay + az * az);
 
+  Serial.print(ax);
+  Serial.print(",");
+  Serial.print(ay);
+  Serial.print(",");
+  Serial.print(az);
+  Serial.print(",");
   Serial.println(magnitude, 5);
 
   delay(100);
