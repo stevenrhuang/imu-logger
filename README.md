@@ -15,6 +15,8 @@ https://github.com/user-attachments/assets/f238ce4b-e8ff-4f6e-9142-65b6bf63e8d1
 - Reads X, Y and Z in g and prints the magnitude.
 - Target sampling rate 100 Hz, measured 99.6 Hz. 
 - Counts one leg's steps while jogging in place, with the sensor on that shin. Counted 20 out of 20 in 3 sets, at 167 to 176 steps per minute. Counted 300 out of 300 in one continuous set at about 178 steps per minute, checked against video.
+- Reads a second accelerometer, an LSM6DSO32 set to ±32 g, from its datasheet with no sensor library (`lsm6dso32_test`). Reads 1.02 g lying flat.
+- `logger_v1` runs on a Feather board and saves the readings to a microSD card. Recorded on battery power with no laptop connected.
 
 ## The rig
 
