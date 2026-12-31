@@ -32,7 +32,7 @@ Plots from August, when the loop sampled at 10 Hz.
 ![baseline noise](media/image-1.png)
 ![running to rest](media/image-2.png)
 
-## What broke
+## Bugs
 
 See [BUGS.md](BUGS.md).
 
