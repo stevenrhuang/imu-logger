@@ -15,6 +15,7 @@ int16_t axRaw, ayRaw, azRaw;
 
 uint8_t status;
 
+bool lightMode = false;
 int sampleCount = 0;
 unsigned long lastSample;
 
@@ -23,7 +24,6 @@ float magnitude;
 void setup() {
   // Open serial communications and wait for port to open:
   Serial.begin(115200);
-  while (!Serial) { yield(); delay(10); }     // wait till serial port is opened
   delay(100);  // RP2040 delay is not a bad idea
   Wire.begin();
   Wire.setClock(400000);
@@ -70,7 +70,9 @@ void setup() {
 
   // open the file. note that only one file can be open at a time,
   // so you have to close this one before opening another.
-  myFile = SD.open("test.csv", FILE_WRITE);
+  myFile = SD.open("overnight.csv", FILE_WRITE);
+
+  pinMode(LED_BUILTIN, OUTPUT);
 }
 
 void loop() {
@@ -106,7 +108,7 @@ void loop() {
     ay = ayRaw / (1000/0.976);  // Y-axis value
     az = azRaw / (1000/0.976);  // Z-axis value
 
-    myFile.print(millis());
+    myFile.print(micros());
     myFile.print(",");
     myFile.print(ax, 3);
     myFile.print(",");
@@ -120,6 +122,14 @@ void loop() {
     Serial.println(sampleCount);
     sampleCount = 0;
     myFile.flush();
+    if (lightMode != true) {
+      digitalWrite(LED_BUILTIN, HIGH);
+      lightMode = true;
+    } else {
+      digitalWrite(LED_BUILTIN, LOW);
+      lightMode = false;
+    }
+    
   }
 
   magnitude = sqrt(ax * ax + ay * ay + az * az);
