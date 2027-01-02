@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/f238ce4b-e8ff-4f6e-9142-65b6bf63e8d1
 - Reads a second accelerometer, an LSM6DSO32 set to ±32 g, from its datasheet with no sensor library (`lsm6dso32_test`). Reads 1.02 g lying flat.
 - `logger_v1` saves about 790 readings a second to a microSD card. Recorded about 5 minutes of jogging around a room, worn on the shin on battery power with no laptop. The longest gap between two readings was 34 ms.
 - `logger_v1` ran for 4.83 hours on a 400 mAh battery.
-- Average landing peak was 4.2, 3.7 and 4.2 g in three sets of 20 steps in place. The strap was taken off and put back on before the third set.
+- Average landing peak was 4.4, 3.7 and 4.2 g in three sets of 20 steps in place. The strap was taken off and put back on before the third set.
 
 ## The rig
 

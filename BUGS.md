@@ -27,4 +27,4 @@ Pressing Reset on `logger_v1` sometimes stopped the recording. The file got one 
 
 Sending exactly 9 clock pulses before `Wire.begin()` was not enough. The sensor got stuck again on the 5th press.
 
-Fix: sent clock pulses only until SDA went high. Retested on a stuck sensor, which started recording again, then with 40 presses of Reset, and none got stuck.
+Fix: sent clock pulses only until SDA went high. Retested on a stuck sensor, which started recording again, then with 37 presses of Reset, and none got stuck.

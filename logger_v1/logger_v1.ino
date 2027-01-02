@@ -81,9 +81,18 @@ void setup() {
   }
   Serial.println("initialization done.");
 
+  int fileNumber = 1;
+  char fileName[20];
+  sprintf(fileName, "run%03d.csv", fileNumber);
+
+  while (SD.exists(fileName)) {
+    fileNumber +=  1;
+    sprintf(fileName, "run%03d.csv", fileNumber);
+  }
+
   // open the file. note that only one file can be open at a time,
   // so you have to close this one before opening another.
-  myFile = SD.open("jan06run1.csv", FILE_WRITE);
+  myFile = SD.open(fileName, FILE_WRITE);
 
   pinMode(LED_BUILTIN, OUTPUT);
 }
