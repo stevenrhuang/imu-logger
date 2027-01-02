@@ -25,6 +25,19 @@ void setup() {
   // Open serial communications and wait for port to open:
   Serial.begin(115200);
   delay(100);  // RP2040 delay is not a bad idea
+
+  pinMode(SCL, OUTPUT);
+  pinMode(SDA, INPUT);
+  for (int i = 0; i < 20; i++) {
+    digitalWrite(SCL, LOW);
+    delayMicroseconds(5);
+    digitalWrite(SCL, HIGH);
+    delayMicroseconds(5);
+    if (digitalRead(SDA) == HIGH) {
+      break;
+    }
+  }
+
   Wire.begin();
   Wire.setClock(400000);
 
@@ -70,7 +83,7 @@ void setup() {
 
   // open the file. note that only one file can be open at a time,
   // so you have to close this one before opening another.
-  myFile = SD.open("overnight.csv", FILE_WRITE);
+  myFile = SD.open("jan06run1.csv", FILE_WRITE);
 
   pinMode(LED_BUILTIN, OUTPUT);
 }
